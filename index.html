@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Gabrielly Niehues | Especialista em Preenchimento Labial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              feminine: {
+                cream: '#FDF8F5',
+                blush: '#F9EAEA',
+                rose: '#D68A8A', // Mais saturado
+                deepRose: '#7A5555', // Muito mais forte para leitura
+                taupe: '#1F1515', // Quase preto para máxima legibilidade
+                gold: '#C5A059'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        :root {
+            --premium-rose: #D68A8A;
+            --premium-taupe: #1F1515;
+            --premium-white: #FFFFFF;
+            --premium-cream: #FDF8F5;
+            --premium-gold: #C5A059;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--premium-cream);
+            color: var(--premium-taupe);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            color: var(--premium-taupe);
+            line-height: 1.2;
+        }
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            color: var(--premium-rose);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #D68A8A 0%, #B68989 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(214, 138, 138, 0.4);
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D68A8A;
+            border-radius: 10px;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
