@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // --- Types & Constants ---
-type AppState = 'INTRO' | 'QUIZ' | 'RESULTS' | 'SITE';
+type AppState = 'INTRO' | 'QUIZ' | 'ANALYZING' | 'RESULTS' | 'SITE';
 
 const WHATSAPP_URL = "https://api.whatsapp.com/send/?phone=5547996573446&text&type=phone_number&app_absent=0&utm_source=ig";
 const INSTAGRAM_URL = "https://www.instagram.com/gabiniehueshof/";
@@ -48,6 +48,14 @@ const QUIZ_QUESTIONS = [
   }
 ];
 
+const ANALYSIS_MESSAGES = [
+  "Mapeando estrutura labial...",
+  "Identificando perfil de naturalidade...",
+  "Sincronizando objetivos com o Método HOF...",
+  "Verificando disponibilidade na agenda da Dra...",
+  "Gerando recomendação personalizada..."
+];
+
 // --- Components ---
 
 const Button = ({ children, onClick, className = "", primary = true, icon = null }: any) => (
@@ -71,6 +79,7 @@ const App = () => {
   const [quizIndex, setQuizIndex] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [analysisIndex, setAnalysisIndex] = useState(0);
 
   const handleQuizAnswer = (answer: string) => {
     const newAnswers = [...answers, answer];
@@ -78,9 +87,29 @@ const App = () => {
     if (quizIndex < QUIZ_QUESTIONS.length - 1) {
       setQuizIndex(quizIndex + 1);
     } else {
-      setState('RESULTS');
+      setState('ANALYZING');
     }
   };
+
+  useEffect(() => {
+    if (state === 'ANALYZING') {
+      const interval = setInterval(() => {
+        setAnalysisIndex((prev) => {
+          if (prev < ANALYSIS_MESSAGES.length - 1) return prev + 1;
+          return prev;
+        });
+      }, 800);
+
+      const timeout = setTimeout(() => {
+        setState('RESULTS');
+      }, 4500);
+
+      return () => {
+        clearInterval(interval);
+        clearTimeout(timeout);
+      };
+    }
+  }, [state]);
 
   const sendWhatsAppQuiz = () => {
     const message = `Olá Dra. Gabrielly! Acabei de realizar sua avaliação personalizada.\n\nResultados:\n- Já fez preenchimento: ${answers[0]}\n- Objetivo: ${answers[1]}\n- Maior receio: ${answers[2]}\n\nGostaria de agendar minha consulta gratuita!`;
@@ -202,6 +231,49 @@ const App = () => {
                   Sair da avaliação e ver site
                 </button>
              </motion.div>
+          </motion.div>
+        )}
+
+        {/* --- ANALYZING STATE --- */}
+        {state === 'ANALYZING' && (
+          <motion.div 
+            key="analyzing"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[65] bg-feminine-cream flex flex-col items-center justify-center p-8 text-center"
+          >
+            <div className="max-w-xs w-full">
+              <motion.div
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+                className="w-24 h-24 rounded-full border-4 border-feminine-rose border-t-transparent animate-spin mx-auto mb-10"
+              />
+              
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={analysisIndex}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="text-feminine-taupe text-lg font-bold mb-8 h-12"
+                >
+                  {ANALYSIS_MESSAGES[analysisIndex]}
+                </motion.p>
+              </AnimatePresence>
+
+              <div className="w-full bg-feminine-blush h-3 rounded-full overflow-hidden shadow-inner">
+                <motion.div 
+                  className="h-full bg-feminine-rose"
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 4.5, ease: "easeInOut" }}
+                />
+              </div>
+              <p className="mt-4 text-[10px] text-feminine-deepRose uppercase tracking-[0.3em] font-black">
+                Processando Perfil Exclusivo
+              </p>
+            </div>
           </motion.div>
         )}
 
